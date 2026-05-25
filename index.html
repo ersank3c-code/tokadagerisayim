@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>tokadagerisayim</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#0f0f0f;
+      color:white;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    .container{
+      text-align:center;
+      padding:30px;
+    }
+
+    h1{
+      font-size:clamp(28px,5vw,60px);
+      margin-bottom:40px;
+      letter-spacing:2px;
+    }
+
+    #countdown{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .box{
+      background:#1c1c1c;
+      padding:25px;
+      border-radius:20px;
+      min-width:120px;
+      box-shadow:0 0 20px rgba(255,255,255,0.08);
+    }
+
+    .number{
+      font-size:clamp(35px,6vw,70px);
+      font-weight:bold;
+    }
+
+    .label{
+      margin-top:10px;
+      font-size:14px;
+      opacity:.7;
+      letter-spacing:1px;
+    }
+
+    .finished{
+      font-size:clamp(40px,7vw,90px);
+      font-weight:bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>tokada geri sayim</h1>
+
+    <div id="countdown">
+      <div class="box">
+        <div class="number" id="days">0</div>
+        <div class="label">gun</div>
+      </div>
+
+      <div class="box">
+        <div class="number" id="hours">0</div>
+        <div class="label">saat</div>
+      </div>
+
+      <div class="box">
+        <div class="number" id="minutes">0</div>
+        <div class="label">dakika</div>
+      </div>
+
+      <div class="box">
+        <div class="number" id="seconds">0</div>
+        <div class="label">saniye</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const targetDate = new Date("2026-06-26T20:45:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if(distance <= 0){
+        document.querySelector(".container").innerHTML =
+          '<div class="finished">tokat vakti 😭🙏🏿</div>';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>
